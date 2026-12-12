@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOU HAVE BEEN NOTICED</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: #00ff41;
+  font-family: monospace;
+  overflow: hidden;
+  height: 100vh;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.content {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+h1 {
+  color: #ff2222;
+  font-size: clamp(30px, 7vw, 65px);
+  text-shadow: 0 0 20px red;
+  animation: flicker 1.5s infinite;
+}
+p {
+  color: #00ff41;
+  font-size: 17px;
+  letter-spacing: 5px;
+}
+@keyframes flicker {
+  0%, 90%, 100% { opacity: 1; }
+  92% { opacity: .2; }
+  95% { opacity: .8; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="content">
+  <h1>ВАС ЗАМЕТИЛИ</h1>
+  <p>WE ARE WATCHING YOU</p>
+  <p>01010100 01001000 01000101 00100000 01000101 01001110 01000100</p>
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let width, height, drops;
+
+function resize() {
+  width = canvas.width = innerWidth;
+  height = canvas.height = innerHeight;
+  drops = Array(Math.ceil(width / 15)).fill(1);
+}
+resize();
+addEventListener("resize", resize);
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,width,height);
+
+  ctx.fillStyle = "#00ff41";
+  ctx.font = "15px monospace";
+
+  drops.forEach((y,i) => {
+    const char = Math.random() > 0.5 ? "1" : "0";
+    ctx.fillText(char, i*15, y*15);
+    if(y*15 > height && Math.random() > 0.975)
+      drops[i] = 0;
+    drops[i]++;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
